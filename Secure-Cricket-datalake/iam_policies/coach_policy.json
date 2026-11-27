@@ -1,0 +1,54 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AllowCoachBucketListing",
+      "Effect": "Allow",
+      "Action": [
+        "s3:ListBucket"
+      ],
+      "Resource": "arn:aws:s3:::tejas-cricket-data-lake-24ug00237",
+      "Condition": {
+        "StringLike": {
+          "s3:prefix": [
+            "scorecards/*",
+            "curated-reports/*"
+          ]
+        }
+      }
+    },
+    {
+      "Sid": "AllowCoachReadReportsAndScorecards",
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetObject"
+      ],
+      "Resource": [
+        "arn:aws:s3:::tejas-cricket-data-lake-24ug00237/scorecards/*",
+        "arn:aws:s3:::tejas-cricket-data-lake-24ug00237/curated-reports/*"
+      ],
+      "Condition": {
+        "Bool": {
+          "aws:MultiFactorAuthPresent": "true"
+        }
+      }
+    },
+    {
+      "Sid": "ExplicitDenyCoachUploadsAndRawData",
+      "Effect": "Deny",
+      "Action": [
+        "s3:PutObject",
+        "s3:DeleteObject"
+      ],
+      "Resource": "arn:aws:s3:::tejas-cricket-data-lake-24ug00237/*"
+    },
+    {
+      "Sid": "ExplicitDenyCoachRawMatches",
+      "Effect": "Deny",
+      "Action": [
+        "s3:GetObject"
+      ],
+      "Resource": "arn:aws:s3:::tejas-cricket-data-lake-24ug00237/raw-matches/*"
+    }
+  ]
+}

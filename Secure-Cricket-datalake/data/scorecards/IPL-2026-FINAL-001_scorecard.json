@@ -1,0 +1,227 @@
+{
+  "match_id": "IPL-2026-FINAL-001",
+  "title": "IPL 2026 Grand Final: CSK vs MI",
+  "venue": "Wankhede Stadium, Mumbai",
+  "date": "2026-05-28",
+  "format": "T20 Domestic League",
+  "toss": "CSK won the toss and elected to bat",
+  "winner": "CSK won by 12 runs",
+  "player_of_match": "Ruturaj Gaikwad (82 off 52 balls)",
+  "first_innings": {
+    "team": "Chennai Super Kings",
+    "total_score": "188/4",
+    "overs": "20.0",
+    "run_rate": 9.4,
+    "batting": [
+      {
+        "player": "Ruturaj Gaikwad (c)",
+        "dismissal": "c Kishan b Bumrah",
+        "runs": 82,
+        "balls": 52,
+        "fours": 8,
+        "sixes": 4,
+        "strike_rate": 157.69
+      },
+      {
+        "player": "Devon Conway",
+        "dismissal": "b Coetzee",
+        "runs": 34,
+        "balls": 26,
+        "fours": 4,
+        "sixes": 1,
+        "strike_rate": 130.77
+      },
+      {
+        "player": "Shivam Dube",
+        "dismissal": "c David b Chawla",
+        "runs": 41,
+        "balls": 22,
+        "fours": 2,
+        "sixes": 4,
+        "strike_rate": 186.36
+      },
+      {
+        "player": "MS Dhoni (wk)",
+        "dismissal": "not out",
+        "runs": 20,
+        "balls": 11,
+        "fours": 2,
+        "sixes": 1,
+        "strike_rate": 181.82
+      },
+      {
+        "player": "Ravindra Jadeja",
+        "dismissal": "not out",
+        "runs": 7,
+        "balls": 5,
+        "fours": 0,
+        "sixes": 0,
+        "strike_rate": 140.0
+      }
+    ],
+    "bowling": [
+      {
+        "player": "Jasprit Bumrah",
+        "overs": 4.0,
+        "maidens": 0,
+        "runs": 24,
+        "wickets": 1,
+        "economy": 6.0
+      },
+      {
+        "player": "Gerald Coetzee",
+        "overs": 4.0,
+        "maidens": 0,
+        "runs": 41,
+        "wickets": 1,
+        "economy": 10.25
+      },
+      {
+        "player": "Piyush Chawla",
+        "overs": 4.0,
+        "maidens": 0,
+        "runs": 36,
+        "wickets": 1,
+        "economy": 9.0
+      },
+      {
+        "player": "Hardik Pandya (c)",
+        "overs": 4.0,
+        "maidens": 0,
+        "runs": 44,
+        "wickets": 0,
+        "economy": 11.0
+      },
+      {
+        "player": "Nuwan Thushara",
+        "overs": 4.0,
+        "maidens": 0,
+        "runs": 43,
+        "wickets": 0,
+        "economy": 10.75
+      }
+    ]
+  },
+  "second_innings": {
+    "team": "Mumbai Indians",
+    "total_score": "176/7",
+    "overs": "20.0",
+    "run_rate": 8.8,
+    "batting": [
+      {
+        "player": "Rohit Sharma",
+        "dismissal": "c Dhoni b Deepak Chahar",
+        "runs": 45,
+        "balls": 29,
+        "fours": 5,
+        "sixes": 2,
+        "strike_rate": 155.17
+      },
+      {
+        "player": "Ishan Kishan (wk)",
+        "dismissal": "c Dube b Pathirana",
+        "runs": 28,
+        "balls": 18,
+        "fours": 3,
+        "sixes": 1,
+        "strike_rate": 155.56
+      },
+      {
+        "player": "Suryakumar Yadav",
+        "dismissal": "b Jadeja",
+        "runs": 52,
+        "balls": 33,
+        "fours": 5,
+        "sixes": 3,
+        "strike_rate": 157.58
+      },
+      {
+        "player": "Hardik Pandya (c)",
+        "dismissal": "c Gaikwad b Pathirana",
+        "runs": 16,
+        "balls": 14,
+        "fours": 1,
+        "sixes": 1,
+        "strike_rate": 114.29
+      },
+      {
+        "player": "Tim David",
+        "dismissal": "b Pathirana",
+        "runs": 14,
+        "balls": 12,
+        "fours": 1,
+        "sixes": 0,
+        "strike_rate": 116.67
+      },
+      {
+        "player": "Tilak Varma",
+        "dismissal": "not out",
+        "runs": 12,
+        "balls": 8,
+        "fours": 1,
+        "sixes": 0,
+        "strike_rate": 150.0
+      },
+      {
+        "player": "Romario Shepherd",
+        "dismissal": "run out (Jadeja)",
+        "runs": 5,
+        "balls": 4,
+        "fours": 0,
+        "sixes": 0,
+        "strike_rate": 125.0
+      },
+      {
+        "player": "Gerald Coetzee",
+        "dismissal": "not out",
+        "runs": 2,
+        "balls": 2,
+        "fours": 0,
+        "sixes": 0,
+        "strike_rate": 100.0
+      }
+    ],
+    "bowling": [
+      {
+        "player": "Matheesha Pathirana",
+        "overs": 4.0,
+        "maidens": 0,
+        "runs": 28,
+        "wickets": 3,
+        "economy": 7.0
+      },
+      {
+        "player": "Deepak Chahar",
+        "overs": 4.0,
+        "maidens": 0,
+        "runs": 38,
+        "wickets": 1,
+        "economy": 9.5
+      },
+      {
+        "player": "Ravindra Jadeja",
+        "overs": 4.0,
+        "maidens": 0,
+        "runs": 32,
+        "wickets": 1,
+        "economy": 8.0
+      },
+      {
+        "player": "Maheesh Theekshana",
+        "overs": 4.0,
+        "maidens": 0,
+        "runs": 35,
+        "wickets": 0,
+        "economy": 8.75
+      },
+      {
+        "player": "Tushar Deshpande",
+        "overs": 4.0,
+        "maidens": 0,
+        "runs": 43,
+        "wickets": 0,
+        "economy": 10.75
+      }
+    ]
+  }
+}

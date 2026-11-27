@@ -1,0 +1,197 @@
+{% extends "base.html" %}
+
+{% block title %}{{ match.title }} - Scorecard & Analytics{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    
+    <!-- Match Title Header -->
+    <div class="card-dark p-6 rounded-2xl border border-slate-800 shadow-xl space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="bg-emerald-950 text-emerald-300 text-xs font-bold px-3 py-1 rounded-full border border-emerald-800">
+                {{ match.format }}
+            </span>
+            <div class="flex items-center space-x-3 text-xs text-slate-400 font-mono">
+                <span><i class="fa-solid fa-lock text-emerald-400 mr-1"></i> {{ encryption }}</span>
+                <span>S3 Key: <code class="text-slate-300">{{ s3_key }}</code></span>
+            </div>
+        </div>
+
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-white">{{ match.title }}</h1>
+        
+        <div class="flex flex-wrap items-center gap-4 text-xs text-slate-300">
+            <span><i class="fa-solid fa-location-dot text-emerald-400 mr-1.5"></i> {{ match.venue }}</span>
+            <span><i class="fa-regular fa-calendar text-emerald-400 mr-1.5"></i> {{ match.date }}</span>
+            <span><i class="fa-solid fa-coins text-amber-400 mr-1.5"></i> {{ match.toss }}</span>
+        </div>
+
+        <!-- Result Banner -->
+        <div class="bg-emerald-950/60 border border-emerald-800/80 p-3 rounded-xl flex items-center justify-between text-xs">
+            <div class="text-emerald-300 font-bold text-sm">
+                <i class="fa-solid fa-award text-amber-400 mr-2 text-base"></i>
+                {{ match.winner }}
+            </div>
+            <div class="text-slate-300">
+                Player of the Match: <strong class="text-white">{{ match.player_of_match }}</strong>
+            </div>
+        </div>
+    </div>
+
+    <!-- Innings 1 -->
+    <div class="card-dark p-6 rounded-2xl border border-slate-800 shadow-xl space-y-5">
+        <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">1st Innings</span>
+                <h2 class="text-xl font-bold text-white">{{ match.first_innings.team }}</h2>
+            </div>
+            <div class="text-right">
+                <div class="text-2xl font-mono font-bold text-emerald-400">{{ match.first_innings.total_score }}</div>
+                <div class="text-xs text-slate-400">{{ match.first_innings.overs }} Overs (RR: {{ match.first_innings.run_rate }})</div>
+            </div>
+        </div>
+
+        <!-- Batting Table -->
+        <div>
+            <h3 class="text-xs font-bold uppercase text-slate-400 tracking-wider mb-2">Batting Scorecard</h3>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs border-collapse">
+                    <thead>
+                        <tr class="bg-slate-900/90 text-slate-400 border-b border-slate-800 font-semibold uppercase">
+                            <th class="py-2.5 px-3">Batter</th>
+                            <th class="py-2.5 px-3">Dismissal</th>
+                            <th class="py-2.5 px-3 text-right">R</th>
+                            <th class="py-2.5 px-3 text-right">B</th>
+                            <th class="py-2.5 px-3 text-right">4s</th>
+                            <th class="py-2.5 px-3 text-right">6s</th>
+                            <th class="py-2.5 px-3 text-right">SR</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-800/60 font-mono">
+                        {% for b in match.first_innings.batting %}
+                        <tr class="hover:bg-slate-800/40 transition">
+                            <td class="py-2 px-3 font-sans font-bold text-slate-200">{{ b.player }}</td>
+                            <td class="py-2 px-3 font-sans text-slate-400">{{ b.dismissal }}</td>
+                            <td class="py-2 px-3 text-right font-bold text-white">{{ b.runs }}</td>
+                            <td class="py-2 px-3 text-right text-slate-400">{{ b.balls }}</td>
+                            <td class="py-2 px-3 text-right text-slate-400">{{ b.fours }}</td>
+                            <td class="py-2 px-3 text-right text-slate-400">{{ b.sixes }}</td>
+                            <td class="py-2 px-3 text-right font-bold {% if b.strike_rate >= 150 %}text-emerald-400{% else %}text-slate-300{% endif %}">{{ b.strike_rate }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Bowling Table -->
+        <div class="pt-3">
+            <h3 class="text-xs font-bold uppercase text-slate-400 tracking-wider mb-2">Bowling Performance</h3>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs border-collapse">
+                    <thead>
+                        <tr class="bg-slate-900/90 text-slate-400 border-b border-slate-800 font-semibold uppercase">
+                            <th class="py-2.5 px-3">Bowler</th>
+                            <th class="py-2.5 px-3 text-right">O</th>
+                            <th class="py-2.5 px-3 text-right">M</th>
+                            <th class="py-2.5 px-3 text-right">R</th>
+                            <th class="py-2.5 px-3 text-right">W</th>
+                            <th class="py-2.5 px-3 text-right">Econ</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-800/60 font-mono">
+                        {% for bw in match.first_innings.bowling %}
+                        <tr class="hover:bg-slate-800/40 transition">
+                            <td class="py-2 px-3 font-sans font-bold text-slate-200">{{ bw.player }}</td>
+                            <td class="py-2 px-3 text-right text-slate-400">{{ bw.overs }}</td>
+                            <td class="py-2 px-3 text-right text-slate-400">{{ bw.maidens }}</td>
+                            <td class="py-2 px-3 text-right text-slate-400">{{ bw.runs }}</td>
+                            <td class="py-2 px-3 text-right font-bold text-emerald-400">{{ bw.wickets }}</td>
+                            <td class="py-2 px-3 text-right font-bold {% if bw.economy <= 7.0 %}text-emerald-400{% else %}text-slate-300{% endif %}">{{ bw.economy }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Innings 2 -->
+    <div class="card-dark p-6 rounded-2xl border border-slate-800 shadow-xl space-y-5">
+        <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">2nd Innings</span>
+                <h2 class="text-xl font-bold text-white">{{ match.second_innings.team }}</h2>
+            </div>
+            <div class="text-right">
+                <div class="text-2xl font-mono font-bold text-emerald-400">{{ match.second_innings.total_score }}</div>
+                <div class="text-xs text-slate-400">{{ match.second_innings.overs }} Overs (RR: {{ match.second_innings.run_rate }})</div>
+            </div>
+        </div>
+
+        <!-- Batting Table -->
+        <div>
+            <h3 class="text-xs font-bold uppercase text-slate-400 tracking-wider mb-2">Batting Scorecard</h3>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs border-collapse">
+                    <thead>
+                        <tr class="bg-slate-900/90 text-slate-400 border-b border-slate-800 font-semibold uppercase">
+                            <th class="py-2.5 px-3">Batter</th>
+                            <th class="py-2.5 px-3">Dismissal</th>
+                            <th class="py-2.5 px-3 text-right">R</th>
+                            <th class="py-2.5 px-3 text-right">B</th>
+                            <th class="py-2.5 px-3 text-right">4s</th>
+                            <th class="py-2.5 px-3 text-right">6s</th>
+                            <th class="py-2.5 px-3 text-right">SR</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-800/60 font-mono">
+                        {% for b in match.second_innings.batting %}
+                        <tr class="hover:bg-slate-800/40 transition">
+                            <td class="py-2 px-3 font-sans font-bold text-slate-200">{{ b.player }}</td>
+                            <td class="py-2 px-3 font-sans text-slate-400">{{ b.dismissal }}</td>
+                            <td class="py-2 px-3 text-right font-bold text-white">{{ b.runs }}</td>
+                            <td class="py-2 px-3 text-right text-slate-400">{{ b.balls }}</td>
+                            <td class="py-2 px-3 text-right text-slate-400">{{ b.fours }}</td>
+                            <td class="py-2 px-3 text-right text-slate-400">{{ b.sixes }}</td>
+                            <td class="py-2 px-3 text-right font-bold {% if b.strike_rate >= 150 %}text-emerald-400{% else %}text-slate-300{% endif %}">{{ b.strike_rate }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Bowling Table -->
+        <div class="pt-3">
+            <h3 class="text-xs font-bold uppercase text-slate-400 tracking-wider mb-2">Bowling Performance</h3>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs border-collapse">
+                    <thead>
+                        <tr class="bg-slate-900/90 text-slate-400 border-b border-slate-800 font-semibold uppercase">
+                            <th class="py-2.5 px-3">Bowler</th>
+                            <th class="py-2.5 px-3 text-right">O</th>
+                            <th class="py-2.5 px-3 text-right">M</th>
+                            <th class="py-2.5 px-3 text-right">R</th>
+                            <th class="py-2.5 px-3 text-right">W</th>
+                            <th class="py-2.5 px-3 text-right">Econ</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-800/60 font-mono">
+                        {% for bw in match.second_innings.bowling %}
+                        <tr class="hover:bg-slate-800/40 transition">
+                            <td class="py-2 px-3 font-sans font-bold text-slate-200">{{ bw.player }}</td>
+                            <td class="py-2 px-3 text-right text-slate-400">{{ bw.overs }}</td>
+                            <td class="py-2 px-3 text-right text-slate-400">{{ bw.maidens }}</td>
+                            <td class="py-2 px-3 text-right text-slate-400">{{ bw.runs }}</td>
+                            <td class="py-2 px-3 text-right font-bold text-emerald-400">{{ bw.wickets }}</td>
+                            <td class="py-2 px-3 text-right font-bold {% if bw.economy <= 7.0 %}text-emerald-400{% else %}text-slate-300{% endif %}">{{ bw.economy }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,245 @@
+{
+  "match_id": "CRIC-T20-2026-001",
+  "title": "ICC T20 World Cup Super 8: India vs Australia",
+  "venue": "Melbourne Cricket Ground, Melbourne",
+  "date": "2026-10-18",
+  "format": "T20 International",
+  "toss": "Australia won the toss and elected to field",
+  "winner": "India won by 24 runs",
+  "player_of_match": "Virat Kohli (76 off 48 balls)",
+  "first_innings": {
+    "team": "India",
+    "total_score": "194/5",
+    "overs": "20.0",
+    "run_rate": 9.7,
+    "batting": [
+      {
+        "player": "Rohit Sharma (c)",
+        "dismissal": "c Maxwell b Starc",
+        "runs": 38,
+        "balls": 21,
+        "fours": 4,
+        "sixes": 2,
+        "strike_rate": 180.95
+      },
+      {
+        "player": "Virat Kohli",
+        "dismissal": "c Warner b Cummins",
+        "runs": 76,
+        "balls": 48,
+        "fours": 7,
+        "sixes": 3,
+        "strike_rate": 158.33
+      },
+      {
+        "player": "Suryakumar Yadav",
+        "dismissal": "c & b Zampa",
+        "runs": 44,
+        "balls": 24,
+        "fours": 5,
+        "sixes": 2,
+        "strike_rate": 183.33
+      },
+      {
+        "player": "Hardik Pandya",
+        "dismissal": "not out",
+        "runs": 22,
+        "balls": 15,
+        "fours": 2,
+        "sixes": 1,
+        "strike_rate": 146.67
+      },
+      {
+        "player": "Rishabh Pant (wk)",
+        "dismissal": "run out (Hazlewood)",
+        "runs": 10,
+        "balls": 9,
+        "fours": 1,
+        "sixes": 0,
+        "strike_rate": 111.11
+      },
+      {
+        "player": "Axar Patel",
+        "dismissal": "not out",
+        "runs": 4,
+        "balls": 3,
+        "fours": 0,
+        "sixes": 0,
+        "strike_rate": 133.33
+      }
+    ],
+    "bowling": [
+      {
+        "player": "Mitchell Starc",
+        "overs": 4.0,
+        "maidens": 0,
+        "runs": 42,
+        "wickets": 1,
+        "economy": 10.5
+      },
+      {
+        "player": "Pat Cummins (c)",
+        "overs": 4.0,
+        "maidens": 0,
+        "runs": 36,
+        "wickets": 1,
+        "economy": 9.0
+      },
+      {
+        "player": "Josh Hazlewood",
+        "overs": 4.0,
+        "maidens": 0,
+        "runs": 32,
+        "wickets": 0,
+        "economy": 8.0
+      },
+      {
+        "player": "Adam Zampa",
+        "overs": 4.0,
+        "maidens": 0,
+        "runs": 38,
+        "wickets": 1,
+        "economy": 9.5
+      },
+      {
+        "player": "Glenn Maxwell",
+        "overs": 4.0,
+        "maidens": 0,
+        "runs": 46,
+        "wickets": 0,
+        "economy": 11.5
+      }
+    ]
+  },
+  "second_innings": {
+    "team": "Australia",
+    "total_score": "170/8",
+    "overs": "20.0",
+    "run_rate": 8.5,
+    "batting": [
+      {
+        "player": "Travis Head",
+        "dismissal": "c Jadeja b Bumrah",
+        "runs": 54,
+        "balls": 34,
+        "fours": 6,
+        "sixes": 2,
+        "strike_rate": 158.82
+      },
+      {
+        "player": "David Warner",
+        "dismissal": "b Arshdeep",
+        "runs": 18,
+        "balls": 14,
+        "fours": 2,
+        "sixes": 1,
+        "strike_rate": 128.57
+      },
+      {
+        "player": "Mitchell Marsh",
+        "dismissal": "c Pant b Kuldeep",
+        "runs": 28,
+        "balls": 20,
+        "fours": 3,
+        "sixes": 1,
+        "strike_rate": 140.0
+      },
+      {
+        "player": "Glenn Maxwell",
+        "dismissal": "c Kohli b Bumrah",
+        "runs": 20,
+        "balls": 16,
+        "fours": 1,
+        "sixes": 1,
+        "strike_rate": 125.0
+      },
+      {
+        "player": "Marcus Stoinis",
+        "dismissal": "b Axar",
+        "runs": 12,
+        "balls": 10,
+        "fours": 1,
+        "sixes": 0,
+        "strike_rate": 120.0
+      },
+      {
+        "player": "Tim David",
+        "dismissal": "c Pandya b Bumrah",
+        "runs": 15,
+        "balls": 11,
+        "fours": 1,
+        "sixes": 1,
+        "strike_rate": 136.36
+      },
+      {
+        "player": "Pat Cummins",
+        "dismissal": "run out (Jadeja)",
+        "runs": 9,
+        "balls": 8,
+        "fours": 0,
+        "sixes": 0,
+        "strike_rate": 112.5
+      },
+      {
+        "player": "Mitchell Starc",
+        "dismissal": "not out",
+        "runs": 8,
+        "balls": 5,
+        "fours": 1,
+        "sixes": 0,
+        "strike_rate": 160.0
+      },
+      {
+        "player": "Adam Zampa",
+        "dismissal": "not out",
+        "runs": 1,
+        "balls": 2,
+        "fours": 0,
+        "sixes": 0,
+        "strike_rate": 50.0
+      }
+    ],
+    "bowling": [
+      {
+        "player": "Jasprit Bumrah",
+        "overs": 4.0,
+        "maidens": 1,
+        "runs": 21,
+        "wickets": 3,
+        "economy": 5.25
+      },
+      {
+        "player": "Arshdeep Singh",
+        "overs": 4.0,
+        "maidens": 0,
+        "runs": 35,
+        "wickets": 1,
+        "economy": 8.75
+      },
+      {
+        "player": "Kuldeep Yadav",
+        "overs": 4.0,
+        "maidens": 0,
+        "runs": 34,
+        "wickets": 1,
+        "economy": 8.5
+      },
+      {
+        "player": "Axar Patel",
+        "overs": 4.0,
+        "maidens": 0,
+        "runs": 38,
+        "wickets": 1,
+        "economy": 9.5
+      },
+      {
+        "player": "Hardik Pandya",
+        "overs": 4.0,
+        "maidens": 0,
+        "runs": 42,
+        "wickets": 0,
+        "economy": 10.5
+      }
+    ]
+  }
+}

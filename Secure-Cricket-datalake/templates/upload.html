@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}Ingest Match Dataset - S3 Data Lake{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto my-6">
+    <div class="card-dark p-8 rounded-2xl shadow-xl space-y-6">
+        
+        <div class="flex items-center space-x-3 pb-4 border-b border-slate-800">
+            <div class="w-10 h-10 rounded-lg bg-emerald-950 border border-emerald-800 flex items-center justify-center text-emerald-400 text-lg">
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+            </div>
+            <div>
+                <h1 class="text-xl font-bold text-white">Ingest Cricket Match Dataset</h1>
+                <p class="text-xs text-slate-400">Restricted to <span class="text-blue-400 font-semibold">Data Analyst</span> role via IAM Policy. Server-Side Encryption (AES-256) enforced.</p>
+            </div>
+        </div>
+
+        <form action="{{ url_for('upload') }}" method="POST" enctype="multipart/form-data" class="space-y-6">
+            
+            <!-- Target S3 Zone Selector -->
+            <div>
+                <label class="block text-xs font-semibold uppercase text-slate-300 mb-2">Target S3 Storage Partition</label>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    
+                    <label class="cursor-pointer">
+                        <input type="radio" name="zone" value="raw-matches" checked class="peer sr-only">
+                        <div class="p-4 rounded-xl border border-slate-700 bg-slate-900 peer-checked:border-emerald-500 peer-checked:bg-emerald-950/30 transition">
+                            <div class="text-sm font-bold text-white flex items-center justify-between">
+                                <span>raw-matches/</span>
+                                <i class="fa-solid fa-database text-emerald-400"></i>
+                            </div>
+                            <div class="text-[11px] text-slate-400 mt-1">Raw ball-by-ball delivery datasets (.csv / .json).</div>
+                        </div>
+                    </label>
+
+                    <label class="cursor-pointer">
+                        <input type="radio" name="zone" value="scorecards" class="peer sr-only">
+                        <div class="p-4 rounded-xl border border-slate-700 bg-slate-900 peer-checked:border-emerald-500 peer-checked:bg-emerald-950/30 transition">
+                            <div class="text-sm font-bold text-white flex items-center justify-between">
+                                <span>scorecards/</span>
+                                <i class="fa-solid fa-list-check text-emerald-400"></i>
+                            </div>
+                            <div class="text-[11px] text-slate-400 mt-1">Structured match scorecard documents (.json).</div>
+                        </div>
+                    </label>
+
+                </div>
+            </div>
+
+            <!-- File Upload Dropzone -->
+            <div>
+                <label class="block text-xs font-semibold uppercase text-slate-300 mb-2">Select Dataset File</label>
+                <div class="border-2 border-dashed border-slate-700 hover:border-emerald-500/70 rounded-xl p-6 text-center bg-slate-900/60 transition">
+                    <i class="fa-solid fa-file-arrow-up text-3xl text-emerald-400 mb-2"></i>
+                    <p class="text-xs text-slate-300 mb-2">Choose or drag match CSV or JSON files here</p>
+                    <input type="file" name="file" required accept=".csv,.json"
+                        class="block w-full text-xs text-slate-400 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-emerald-900 file:text-emerald-200 hover:file:bg-emerald-800 cursor-pointer">
+                    <p class="text-[11px] text-slate-500 mt-2">Accepted formats: <code>.csv</code>, <code>.json</code> (Max file size: 25 MB)</p>
+                </div>
+            </div>
+
+            <!-- Security Assurance Note -->
+            <div class="bg-slate-900/90 p-4 rounded-xl border border-slate-800 text-xs space-y-1 text-slate-400">
+                <div class="font-bold text-slate-200 flex items-center space-x-1.5">
+                    <i class="fa-solid fa-shield-halved text-emerald-400"></i>
+                    <span>S3 Security Verification on Ingestion:</span>
+                </div>
+                <div>• Object will be stored with header <code>x-amz-server-side-encryption: AES256</code>.</div>
+                <div>• Upload audit trail logged with user <code>{{ session.get('username') }}</code> and role <code>{{ session.get('role') }}</code>.</div>
+            </div>
+
+            <div class="flex items-center justify-between pt-2">
+                <a href="{{ url_for('dashboard') }}" class="text-xs text-slate-400 hover:text-white">
+                    <i class="fa-solid fa-arrow-left mr-1"></i> Cancel
+                </a>
+                <button type="submit" 
+                    class="bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-2.5 px-6 rounded-lg text-xs transition duration-150 shadow-lg shadow-emerald-950 flex items-center space-x-2">
+                    <i class="fa-solid fa-cloud-arrow-up text-xs"></i>
+                    <span>Execute S3 PutObject</span>
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+
+{% block title %}Cricket Analytics & Performance Insights{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    <div class="flex items-center justify-between pb-4 border-b border-slate-800">
+        <div>
+            <h1 class="text-2xl font-bold text-white flex items-center space-x-2">
+                <i class="fa-solid fa-chart-line text-emerald-400"></i>
+                <span>Tactical Sports Analytics & Performance Insights</span>
+            </h1>
+            <p class="text-xs text-slate-400 mt-1">
+                Aggregated analytics derived from raw ball-by-ball S3 datasets and processed scorecard metrics.
+            </p>
+        </div>
+        {% if session.get('role') in ['data_analyst', 'coach', 'admin'] %}
+        <a href="{{ url_for('reports') }}" class="bg-purple-900/70 hover:bg-purple-800 text-purple-200 text-xs font-semibold px-4 py-2.5 rounded-lg border border-purple-700/60 transition flex items-center space-x-2">
+            <i class="fa-solid fa-file-invoice"></i>
+            <span>Download Full Reports</span>
+        </a>
+        {% endif %}
+    </div>
+
+    <!-- Leaderboard Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        
+        <!-- Top Run Scorers -->
+        <div class="card-dark p-6 rounded-2xl border border-slate-800 shadow-xl space-y-4">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+                <h2 class="text-base font-bold text-white flex items-center space-x-2">
+                    <i class="fa-solid fa-fire text-amber-400"></i>
+                    <span>Top Tournament Scorers</span>
+                </h2>
+                <span class="text-xs text-slate-400 font-mono">Batting Strike Rate Leaderboard</span>
+            </div>
+
+            <div class="space-y-3">
+                {% for b in top_batters %}
+                <div class="bg-slate-900/80 p-3 rounded-xl border border-slate-800 flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-8 h-8 rounded-lg bg-emerald-950 border border-emerald-800 text-emerald-400 font-bold text-xs flex items-center justify-center">
+                            #{{ loop.index }}
+                        </div>
+                        <div>
+                            <div class="text-sm font-bold text-slate-200">{{ b.player }}</div>
+                            <div class="text-[11px] text-slate-400">{{ b.team }} • {{ b.balls }} balls ({{ b.fours }}x4, {{ b.sixes }}x6)</div>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-lg font-mono font-bold text-emerald-400">{{ b.runs }} <span class="text-xs text-slate-400">runs</span></div>
+                        <div class="text-[11px] text-slate-400 font-mono">SR: <strong class="text-white">{{ b.strike_rate }}</strong></div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Top Wicket Takers -->
+        <div class="card-dark p-6 rounded-2xl border border-slate-800 shadow-xl space-y-4">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+                <h2 class="text-base font-bold text-white flex items-center space-x-2">
+                    <i class="fa-solid fa-bullseye text-emerald-400"></i>
+                    <span>Leading Bowlers (Wickets & Economy)</span>
+                </h2>
+                <span class="text-xs text-slate-400 font-mono">Bowling Impact Metrics</span>
+            </div>
+
+            <div class="space-y-3">
+                {% for bw in top_bowlers %}
+                <div class="bg-slate-900/80 p-3 rounded-xl border border-slate-800 flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-8 h-8 rounded-lg bg-blue-950 border border-blue-800 text-blue-400 font-bold text-xs flex items-center justify-center">
+                            #{{ loop.index }}
+                        </div>
+                        <div>
+                            <div class="text-sm font-bold text-slate-200">{{ bw.player }}</div>
+                            <div class="text-[11px] text-slate-400">{{ bw.team }} • {{ bw.overs }} overs ({{ bw.maidens }} maidens)</div>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-lg font-mono font-bold text-emerald-400">{{ bw.wickets }} <span class="text-xs text-slate-400">wkts</span></div>
+                        <div class="text-[11px] text-slate-400 font-mono">Econ: <strong class="text-white">{{ bw.economy }}</strong></div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Powerplay & Death Overs Analytics Comparison -->
+    <div class="card-dark p-6 rounded-2xl border border-slate-800 shadow-xl space-y-4">
+        <h2 class="text-base font-bold text-white flex items-center space-x-2">
+            <i class="fa-solid fa-scale-balanced text-emerald-400"></i>
+            <span>Powerplay (Overs 1-6) vs Death Overs (Overs 16-20) Phase Impact</span>
+        </h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div class="bg-slate-900/90 p-4 rounded-xl border border-slate-800 space-y-2">
+                <div class="font-bold text-emerald-400 uppercase tracking-wider flex items-center justify-between">
+                    <span>Powerplay Phase Dominance</span>
+                    <i class="fa-solid fa-bolt text-amber-400"></i>
+                </div>
+                <p class="text-slate-400 text-xs">
+                    Analysis indicates teams scoring &gt; 54 runs in the mandatory field-restriction powerplay maintain an <strong>82.4% win probability</strong> in modern T20 internationals.
+                </p>
+                <div class="pt-2 text-slate-300">
+                    Highest Powerplay SR: <strong class="text-white">Travis Head (175.24)</strong> followed by <strong class="text-white">Rohit Sharma (168.08)</strong>.
+                </div>
+            </div>
+
+            <div class="bg-slate-900/90 p-4 rounded-xl border border-slate-800 space-y-2">
+                <div class="font-bold text-blue-400 uppercase tracking-wider flex items-center justify-between">
+                    <span>Death Overs Bowling Efficiency</span>
+                    <i class="fa-solid fa-shield-virus text-blue-400"></i>
+                </div>
+                <p class="text-slate-400 text-xs">
+                    Execution of yorkers and slower ball variations in overs 16–20 restricts opposition scoring rate below 8.5 runs per over.
+                </p>
+                <div class="pt-2 text-slate-300">
+                    Lowest Death Overs Economy: <strong class="text-white">Jasprit Bumrah (6.42 RPO, 52.8% Dot Balls)</strong>.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

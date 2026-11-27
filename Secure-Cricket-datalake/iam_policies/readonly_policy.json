@@ -1,0 +1,51 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AllowReadOnlyScorecardsListing",
+      "Effect": "Allow",
+      "Action": [
+        "s3:ListBucket"
+      ],
+      "Resource": "arn:aws:s3:::tejas-cricket-data-lake-24ug00237",
+      "Condition": {
+        "StringLike": {
+          "s3:prefix": [
+            "scorecards/*"
+          ]
+        }
+      }
+    },
+    {
+      "Sid": "AllowReadOnlyScorecardsRead",
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetObject"
+      ],
+      "Resource": [
+        "arn:aws:s3:::tejas-cricket-data-lake-24ug00237/scorecards/*"
+      ]
+    },
+    {
+      "Sid": "ExplicitDenyReadOnlyWriteOperations",
+      "Effect": "Deny",
+      "Action": [
+        "s3:PutObject",
+        "s3:DeleteObject",
+        "s3:AbortMultipartUpload"
+      ],
+      "Resource": "arn:aws:s3:::tejas-cricket-data-lake-24ug00237/*"
+    },
+    {
+      "Sid": "ExplicitDenyReadOnlyReportsAndRawData",
+      "Effect": "Deny",
+      "Action": [
+        "s3:GetObject"
+      ],
+      "Resource": [
+        "arn:aws:s3:::tejas-cricket-data-lake-24ug00237/raw-matches/*",
+        "arn:aws:s3:::tejas-cricket-data-lake-24ug00237/curated-reports/*"
+      ]
+    }
+  ]
+}
